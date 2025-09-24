@@ -1,0 +1,45 @@
+﻿@model IEnumerable<MvcMovie.Models.Movie>
+@using System.Linq
+
+@{
+    ViewBag.Title = "Movie List";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<nav>
+    @Html.ActionLink("Home", "Index", "Home") |
+    @Html.ActionLink("Movies", "Index", "Movies") |
+    @Html.ActionLink("About", "About", "Home")
+</nav>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Release Date</th>
+            <th>Genre</th>
+            <th>Price</th>
+            <th>Director</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            var list = Model.ToList();
+            for (int i = 0; i < list.Count; i++)
+            {
+                <tr>
+                    <td>
+                        @Html.ActionLink(list[i].Title, "Details", "Movies", new { id = list[i].ID }, null)
+                    </td>
+                    <td>@list[i].ReleaseDate.ToString("yyyy-MM-dd")</td>
+                    <td>@list[i].Genre</td>
+                    <td>@String.Format("{0:C}", list[i].Price)</td>
+                    <td>@list[i].Director</td>
+                    <td>@Html.ActionLink("Details", "Details", new { id = list[i].ID })</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

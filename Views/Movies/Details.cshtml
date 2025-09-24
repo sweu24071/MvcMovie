@@ -1,0 +1,18 @@
+﻿@model MvcMovie.Models.Movie
+
+@{
+    ViewBag.Title = Model.Title;
+}
+
+<h2>@Model.Title</h2>
+
+<div>
+    <strong>Director:</strong> @Model.Director<br />
+    <strong>Genre:</strong> @Model.Genre<br />
+    <strong>Release Date:</strong> @Model.ReleaseDate.ToString("yyyy-MM-dd")<br />
+    <strong>Price:</strong> @String.Format("{0:C}", Model.Price)
+</div>
+
+<p>
+    @Html.ActionLink("Back to list", "Index")
+</p>
